@@ -1,5 +1,5 @@
-<!-- Creator     : groff version 1.24.1 -->
-<!-- CreationDate: Tue Jun  9 00:27:38 2026 -->
+<!-- Creator     : groff version 1.25.0 -->
+<!-- CreationDate: Mon Dec 14 12:27:19 2026 -->
 <!DOCTYPE html PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN"
 "http://www.w3.org/TR/html4/loose.dtd">
 <html>
@@ -12,6 +12,10 @@
        pre     { margin-top: 0; margin-bottom: 0; vertical-align: top }
        table   { margin-top: 0; margin-bottom: 0; vertical-align: top }
        h1      { text-align: center }
+       body    { max-width: 80ch; margin-left: auto; margin-right: auto; padding: 1em; }
+       img     { max-width: 100%; height: auto; }
+         .code-display { display: block; font-family: monospace; }
+         .code-display p { margin-top: 0; margin-bottom: 0; }
        .h3 {font-size: 13pt;}
        .h4 {}
 </style>
@@ -1508,24 +1512,24 @@ feedback displays numeric or composing input modes and their
 input. <br>
 <br 2> <b>Alt codes</b></p>
 
-<p style="margin-left:15%; margin-top: 1em">The Windows
-Alt+Numpad method for entering character codes is supported,
-whereby the Alt key has to be held while entering the
-character code. Only the first key has to be on the numpad;
-subsequent digits can be entered both on the numpad or the
-main part of the keyboard.</p>
+<p style="margin-left:15%;">The Windows Alt+Numpad method
+for entering character codes is supported, whereby the Alt
+key has to be held while entering the character code. Only
+the first key has to be on the numpad; subsequent digits can
+be entered both on the numpad or the main part of the
+keyboard.</p>
 
 <p style="margin-left:15%; margin-top: 1em">If the first
 key is a zero, the code is interpreted as octal. <br>
 If the first key is any other digit from 1 to 9, the code is
 interpreted as decimal. <br>
-If the first key is the '<b>+</b>' on the numpad, the code
-is interpreted as hexadecimal, whereby digits A through F
-can be entered using the letter keys. <br>
-If the first key is the '<b>-</b>' on the numpad, the code
-is interpreted as decimal; this is normally not needed but
-can be used to override a user-defined function assignment
-to an Alt+numpad key.</p>
+If the first key is the &apos;<b>+</b>&apos; on the numpad,
+the code is interpreted as hexadecimal, whereby digits A
+through F can be entered using the letter keys. <br>
+If the first key is the &apos;<b>-</b>&apos; on the numpad,
+the code is interpreted as decimal; this is normally not
+needed but can be used to override a user-defined function
+assignment to an Alt+numpad key.</p>
 
 <p style="margin-left:15%; margin-top: 1em">For UTF-8 and
 other Unicode encodings such as GB18030, the entered code is
@@ -2853,11 +2857,12 @@ Unicode-enabled settings: BellFile, BellFile2..7, ThemeFile,
 ThemeDark, KeyClick, Background, Title, ExitTitle, Icon,
 Log, SaveFilename, Language, Font, Font1..10, FontRTL,
 FontSample, FontChoice, TekFont, ReGISFont, CopyAsRTFFont,
-SearchBar, Printer, Answerback, ImageClipChars,
-SixelClipChars, Class, AppID, AppName, AppLaunchCmd,
-DropCommands, ExitCommands, UserCommands, SessionCommands,
-TaskCommands, KeyFunctions, SysMenuFunctions,
-CtxMenuFunctions, UserCommandsPath.</p>
+TabFont, OptionsFont, MousePointer, AppMousePointer,
+PixMousePointer, SearchBar, Printer, Answerback,
+ImageClipChars, SixelClipChars, Class, AppID, AppName,
+AppLaunchCmd, DropCommands, ExitCommands, UserCommands,
+SessionCommands, TaskCommands, KeyFunctions,
+SysMenuFunctions, CtxMenuFunctions, UserCommandsPath.</p>
 
 <p style="margin-left:6%; margin-top: 1em">Be careful when
 running multiple instances of mintty. If options are saved
@@ -3536,7 +3541,7 @@ Arrows, Mathematical Operators, Technical, Enclosed
 Alphanumerics, Pictographs, Control Pictures, Optical, Box
 Drawing, Miscellaneous.*Symbols, Block Elements, Geometric
 Shapes, Dingbats, Tiles, Cards, Emoticons, Transport,
-Alchemical, Chess. <br>
+Alchemical, Chess, Symbols for Legacy Computing. <br>
 Another special name is <b>CJK</b> which comprises Han,
 Hangul, Katakana, Hiragana, Bopomofo, Kanbun, Halfwidth and
 Fullwidth Forms (except Latin). A later more specific entry
@@ -3914,8 +3919,9 @@ the next character(s).</p></td></tr>
 always displayed in 2-cell width, matching the appearance of
 emoji graphics, rather than locale-conformant. This option
 sets the default of emoji width mode, which can also be
-switched by an escape sequence, DECSET 2027. (Corresponds
-partially to the xterm resource <b>emojiWidth</b>.)</p>
+switched by an escape sequence, DECSET 2027. <br>
+(Corresponds partially to the xterm resource
+<b>emojiWidth</b>.)</p>
 
 <p style="margin-left:6%;"><br 1><b class=h4>Show dim as font</b>
 (DimAsFont=yes)</p>
@@ -4285,11 +4291,27 @@ transformation in more detail.</p></td></tr>
 (BoxDrawing=1)</p>
 
 <p style="margin-left:15%;">This option enables self-drawn
-graphics for the Box Drawing range U+2500..U+257F, in order
-to achieve unbroken box drawing, as most fonts do not
-include proper box drawing glyphs.</p>
+graphics for geometric symbols, in order to achieve unbroken
+box drawing, as most fonts do not include proper box drawing
+glyphs. The value is bitmask composed of the following
+values: <b><br>
+1</b> : enable self-drawing of all geometric symbol ranges
+as below <b><br>
+2</b> : Box Drawing (U+2500..U257F) <b><br>
+4</b> : Block Elements (U+2580-U+259F) <b><br>
+8</b> : Powerline symbols (U+E0B0-U+E0BF, in the Private Use
+Area) <b><br>
+16</b> : Symbols for Legacy Computing (U+1FB00-U+1FBFF and
+Supplement U+1CC00-U+1CEBF)</p>
 
-<p style="margin-left:15%; margin-top: 1em">Self-drawn
+<p style="margin-left:6%; margin-top: 1em">A negative even
+value can be used to specifically disable certain
+ranges:</p>
+
+<p style="margin-left:15%;"><b>-8</b> : disable self-drawn
+Powerline symbols, enable all others</p>
+
+<p style="margin-left:6%; margin-top: 1em">Self-drawn
 graphics may render a bit slower, particularly on slower
 machines. If you disable them to render graphic characters
 from font, it is a good idea to configure a suitable
@@ -4298,9 +4320,9 @@ BoxDrawing=0 <br>
 FontChoice=|Box Drawing:2 <br>
 Font2=DejaVu Sans Mono</b></tt> <br>
 See option <b>FontChoice</b>, also for how to use a
-secondary font to provide &quot;Powerline&quot; symbols.</p>
-
-<p style="margin-left:6%;"><br 1><b class=h4>Locale</b> (Locale=)</p>
+secondary font to provide &quot;Powerline&quot; symbols.
+<br>
+<br 1><b class=h4>Locale</b> (Locale=)</p>
 
 <p style="margin-left:15%;">The locale setting consists of
 a lowercase two-letter or three-letter language code
@@ -4610,7 +4632,8 @@ for encoding modified keys</b> (FormatOtherKeys=1)</p>
 
 <p style="margin-left:15%;">This setting selects the escape
 sequence format for encoded modified keys in modifyOtherKeys
-mode. (Corresponds to the xterm resource
+mode. <br>
+(Corresponds to the xterm resource
 <b>formatOtherKeys</b>.)</p>
 
 <p style="margin-left:6%;"><br 1><b class=h4>Esc/Enter restore IME to
@@ -4619,8 +4642,102 @@ alphanumeric keyboard</b> (KeyAlphaMode=1)</p>
 <p style="margin-left:15%;">On pressing ESC or Enter key
 while IME (input method editor) input compose conversion is
 active, this setting will restore IME state to Latin
-alphabet input mode or alphanumeric mode. This does not
+alphabet input mode or alphanumeric mode. The implicit reset
+is targetted to command-line applications rather than
+fullscreen applications like editors. For that matter, the
+reset is not applied while the alternate screen is active or
+either of application cursor keys or application keypad mode
+is active.</p>
+
+<p style="margin-left:15%; margin-top: 1em">This does not
 affect non-IME keyboard input operation.</p>
+
+<p style="margin-left:6%;"><br 1><b class=h4>IME focus fix</b>
+(IMEFocusFix=) [EXPERIMENTAL]</p>
+
+<p style="margin-left:15%;">IMEs have two glitches around
+window focus change: The unstable open status glitch (issue
+#1375) may reset IME open mode after a focus out / focus in
+switch of the window. Mintty has a workaround for that. With
+the workaround, the double-Shift glitch appears; after focus
+out/in, to switch IME mode manually, it may be necessary to
+apply the respective function twice. Mintty also tries to
+workaround that.</p>
+
+<p style="margin-left:15%; margin-top: 1em">This setting is
+a list of message numbers, referring to Windows IME Notify
+messages and their sub-functions, and specifies to which of
+them the workaround hook on focus in shall be applied.
+Unfortunately, working numbers are different for various
+IMEs and no common workaround that would derive the details
+automatically was found.</p>
+
+<p style="margin-left:15%; margin-top: 1em">Effective
+values are:</p>
+
+<table width="100%" border="0" rules="none" frame="void"
+       cellspacing="0" cellpadding="0">
+<tr valign="top" align="left">
+<td width="15%"></td>
+<td width="1%">
+
+
+<p>&ndash;</p></td>
+<td width="2%"></td>
+<td width="81%">
+
+
+<p><b>2</b>: restore IME status on IME open status window
+notification</p> </td>
+<td width="1%">
+</td></tr>
+<tr valign="top" align="left">
+<td width="15%"></td>
+<td width="1%">
+
+
+<p style="margin-top: 1em">&ndash;</p></td>
+<td width="2%"></td>
+<td width="81%">
+
+
+<p style="margin-top: 1em"><b>6</b>: restore IME status on
+IME set conversion mode notification</p></td>
+<td width="1%">
+</td></tr>
+<tr valign="top" align="left">
+<td width="15%"></td>
+<td width="1%">
+
+
+<p style="margin-top: 1em">&ndash;</p></td>
+<td width="2%"></td>
+<td width="81%">
+
+
+<p style="margin-top: 1em"><b>8</b>: restore IME status on
+IME set/reset open status notification</p></td>
+<td width="1%">
+</td></tr>
+<tr valign="top" align="left">
+<td width="15%"></td>
+<td width="1%">
+
+
+<p style="margin-top: 1em">&ndash;</p></td>
+<td width="2%"></td>
+<td width="81%">
+
+
+<p style="margin-top: 1em"><b>11</b>: restore IME status on
+IME set composition window notification</p></td>
+<td width="1%">
+</td></tr>
+</table>
+
+<p style="margin-left:15%; margin-top: 1em">For values
+working with CJK and some other IMEs, see wiki Tips page
+<i>https://github.com/mintty/mintty/wiki/Tips#input-method-support</i>.</p>
 
 <p style="margin-left:6%;"><br 1><b class=h4>Old special application
 keypad behaviour</b> (OldAppKeypad=0)</p>
@@ -4790,8 +4907,9 @@ zooming shortcuts <b>Ctrl+plus/minus/zero</b>.</p>
 <p style="margin-left:15%;">Checkbox for enabling the use
 of combinations of Alt and functions keys as shortcuts, for
 example <b>Alt+F4</b> for closing the window or
-<b>Alt+F11</b> fortoggling full screen mode. Disable to have
-<b>Alt+Fn</b> combinations sent to applications instead.</p>
+<b>Alt+F11</b> for toggling full screen mode. Disable to
+have <b>Alt+Fn</b> combinations sent to applications
+instead.</p>
 
 <p style="margin-left:6%;"><br 1><b class=h4>Ctrl+Shift+letter
 shortcuts</b> (CtrlShiftShortcuts=no)</p>
@@ -5797,16 +5915,17 @@ roughly to the combined xterm resources
 
 <p style="margin-left:15%;">The answerback string is sent
 in response to the <b>^E</b> (ENQ) character. By default,
-this is empty. (Corresponds to the xterm resource
+this is empty. <br>
+(Corresponds to the xterm resource
 <b>answerbackString</b>.)</p>
 
 <p style="margin-left:6%;"><br 1><b class=h4>Alternate screen</b>
 (NoAltScreen=false)</p>
 
 <p style="margin-left:15%;">With this setting, the
-alternate screen can be disabled. (Corresponds to the xterm
-resource <b>titeInhibit</b>, switchable by an escape
-sequence.)</p>
+alternate screen can be disabled. <br>
+(Corresponds to the xterm resource <b>titeInhibit</b>,
+switchable by an escape sequence.)</p>
 
 <p style="margin-left:6%;"><br 1><b class=h4>Enable 132-column mode
 switching</b> (Enable132ColumnSwitching=false)</p>
@@ -5814,8 +5933,9 @@ switching</b> (Enable132ColumnSwitching=false)</p>
 <p style="margin-left:15%;">With this setting, DECSET 3
 escape sequences to switch 80/132 column modes are enabled
 initially. This can be changed later dynamically (DECSET
-40). (Corresponds to the xterm resource <b>c132</b>,
-switchable by an escape sequence.)</p>
+40). <br>
+(Corresponds to the xterm resource <b>c132</b>, switchable
+by an escape sequence.)</p>
 
 <p style="margin-left:6%;"><br 1><b class=h4>Apply old wraparound
 behaviour</b> (OldWrapModes=false)</p>
@@ -5858,10 +5978,19 @@ next line</b> (WrapTab=0)</p>
 <p style="margin-left:15%;">Setting this to 1, a TAB
 character after the last column in the line (i.e. in pending
 wrap state) will wrap to the next line and display there.
-(Corresponds to the xterm command-line option <b>-cu</b>.)
-Setting this to 2, a TAB character moving up to the line end
-will also set the pending wrap condition, so that a
-subsequent character will wrap.</p>
+<br>
+(Corresponds to the xterm command-line option
+<b>-cu</b>.)</p>
+
+<p style="margin-left:15%; margin-top: 1em">Setting this to
+2, a TAB character moving up to the line end will also set
+the pending wrap condition, so that a subsequent character
+will wrap.</p>
+
+<p style="margin-left:15%; margin-top: 1em">Default value 0
+is compatible with DEC terminals and xterm. It is however
+recommendable to set WrapTab=2 for consistent auto-wrap
+behaviour.</p>
 
 <p style="margin-left:6%;"><br 1><b class=h4>Enable indicator status
 line</b> (StatusLine=false)</p>
@@ -5998,8 +6127,14 @@ when it is changed.</p></td></tr>
 
 
 <p style="margin-top: 1em"><b>Flash</b> (BellFlash=no):
-Briefly flash the terminal or window. (Corresponds to the
-xterm resource <b>visualBell</b>.)</p></td></tr>
+Briefly flash the terminal or window.</p></td></tr>
+</table>
+
+<p style="margin-left:18%;">(Corresponds to the xterm
+resource <b>visualBell</b>.)</p>
+
+<table width="100%" border="0" rules="none" frame="void"
+       cellspacing="0" cellpadding="0">
 <tr valign="top" align="left">
 <td width="15%"></td>
 <td width="1%">
@@ -6043,9 +6178,15 @@ default is to moderately brighten the background colour
 
 <p style="margin-top: 1em"><b>Highlight in taskbar</b>
 (BellTaskbar=yes): Change the colour of mintty&rsquo;s
-taskbar entry if the mintty window is not active.
-(Corresponds to the xterm resource <b>bellIsUrgent</b>,
-switchable by an escape sequence.)</p></td></tr>
+taskbar entry if the mintty window is not active.</p></td></tr>
+</table>
+
+<p style="margin-left:18%;">(Corresponds to the xterm
+resource <b>bellIsUrgent</b>, switchable by an escape
+sequence.)</p>
+
+<table width="100%" border="0" rules="none" frame="void"
+       cellspacing="0" cellpadding="0">
 <tr valign="top" align="left">
 <td width="15%"></td>
 <td width="1%">
@@ -6053,13 +6194,21 @@ switchable by an escape sequence.)</p></td></tr>
 
 <p style="margin-top: 1em">&ndash;</p></td>
 <td width="2%"></td>
-<td width="82%">
+<td width="81%">
 
 
 <p style="margin-top: 1em"><b>Popup on bell</b>
-(BellPopup=no): Popup mintty to desktop foreground.
-(Corresponds to the xterm resource <b>popOnBell</b>,
-switchable by an escape sequence.)</p></td></tr>
+(BellPopup=no): Popup mintty to desktop foreground.</p></td>
+<td width="1%">
+</td></tr>
+</table>
+
+<p style="margin-left:18%;">(Corresponds to the xterm
+resource <b>popOnBell</b>, switchable by an escape
+sequence.)</p>
+
+<table width="100%" border="0" rules="none" frame="void"
+       cellspacing="0" cellpadding="0">
 <tr valign="top" align="left">
 <td width="15%"></td>
 <td width="1%">
@@ -6072,9 +6221,11 @@ switchable by an escape sequence.)</p></td></tr>
 
 <p style="margin-top: 1em"><b>Minimum delay between
 bells</b> (BellInterval=100): Multiple bells within this
-many milliseconds will sound as one. (Corresponds to the
-xterm resource <b>bellSuppressTime</b>.)</p></td></tr>
+many milliseconds will sound as one.</p></td></tr>
 </table>
+
+<p style="margin-left:18%;">(Corresponds to the xterm
+resource <b>bellSuppressTime</b>.)</p>
 
 <p style="margin-left:15%; margin-top: 1em">A simple
 <b>frequency beep</b> can be configured in the configuration
@@ -6118,17 +6269,18 @@ playing escape sequence. Tones 1 to 5 are currently defined,
 output library <i>libao</i> is installed. Value 0 (also the
 fallback) resorts to the Windows Beep function.</p>
 
-<p style="margin-left:6%;"><br 1><b class=h4>Printer</b> (Printer=)</p>
+<p style="margin-left:6%;"><br 1><b class=h4>Printer</b> (Printer=*)</p>
 
 <p style="margin-left:15%;">The ANSI standard defines
 control sequences (&quot;Media Copy&quot;) for sending text
 to a printer, which are used by some terminal applications
 such as the mail reader <b>pine</b>. The Windows printer to
-send such text to can be selected here. By default, printing
-is disabled. If printing gets disabled in the Options menu,
-an active print connection will be ended; if the printer is
-changed, an active print connection will be continued with
-the previous printer.</p>
+send such text to can be selected here. Value &quot;*&quot;
+selects the Windows default printer. With empty setting,
+printing is disabled. If printing gets disabled in the
+Options menu, an active print connection will be ended; if
+the printer is changed, an active print connection will be
+continued with the previous printer.</p>
 
 <p style="margin-left:6%;"><br 1><b class=h4>Prompt about running
 processes on close</b> (ConfirmExit=yes)</p>
@@ -6556,6 +6708,16 @@ used to determine the initial window title. If it is empty,
 as it is by default, the title is set to the command being
 run.</p>
 
+<p style="margin-left:6%;"><br 1><b class=h4>Pad taskbar icon</b>
+(PadTaskbarIcon=true)</p>
+
+<p style="margin-left:15%;">In Windows 11, taskbar icons
+with text lables can have different width, clipped to the
+text label. When window title, and accordingly taskbar title
+which is tied to it in Windows, gets changed, this causes
+flipping of the icon width. This is suppressed with this
+option.</p>
+
 <p style="margin-left:6%;"><br 1><b class=h4>Utmp record</b>
 (Utmp=no)</p>
 
@@ -6797,8 +6959,9 @@ scrollback buffer</b> (EraseToScrollback=true)</p>
 
 <p style="margin-left:15%;">With this setting, lines
 cleared in the top part of the screen are scrolled into the
-scrollback buffer, so they can be restored. (Corresponds
-roughly to the xterm resource <b>cdXtraScroll</b>.)</p>
+scrollback buffer, so they can be restored. <br>
+(Corresponds roughly to the xterm resource
+<b>cdXtraScroll</b>.)</p>
 
 <p style="margin-left:6%;"><br 1><b class=h4>Suspend output while
 selecting</b> (SuspendWhileSelecting=8080)</p>
@@ -6815,7 +6978,8 @@ selection on copy</b> (TrimSelection=true)</p>
 
 <p style="margin-left:15%;">When this is disabled, trailing
 space that was written to the terminal in a line is included
-in the selection buffer. (Corresponds to the xterm resource
+in the selection buffer. <br>
+(Corresponds to the xterm resource
 <b>trimSelection</b>.)</p>
 
 <p style="margin-left:6%;"><br 1><b class=h4>Selection size
@@ -6908,8 +7072,9 @@ non-printing by default and as specified by the locale
 width. Setting PrintableControls=1 enables visual indication
 of &quot;C1&quot; control characters (range U+80...U+9F);
 PrintableControls=2 would also make &quot;C0&quot; (normal)
-control characters visible. (Value 1 corresponds to the
-xterm resource <b>allowC1Printable</b>.)</p>
+control characters visible. <br>
+(Value 1 corresponds to the xterm resource
+<b>allowC1Printable</b>.)</p>
 
 
 <p style="margin-left:15%; margin-top: 1em"><i>Warning:</i>
@@ -7196,7 +7361,8 @@ unique AppID.</p>
 
 <p style="margin-left:15%; margin-top: 1em"><i>Note:</i>
 The command must be given in Windows pathname syntax (e.g.
-AppLaunchCmd='C:\cygwin\bin\mintty -T mytitle -').</p>
+AppLaunchCmd=&apos;C:\cygwin\bin\mintty -T mytitle
+-&apos;).</p>
 
 <p style="margin-left:15%; margin-top: 1em"><i>Note:</i> An
 explicit icon supplied with the -i option can also be stored
@@ -7363,7 +7529,7 @@ line)</p> </td></tr>
 
 
 <p style="margin-top: 1em"><b>C0</b> other control
-characters &lt; ' '</p></td></tr>
+characters &lt; &apos; &apos;</p></td></tr>
 <tr valign="top" align="left">
 <td width="15%"></td>
 <td width="1%">
@@ -7729,8 +7895,8 @@ actions are described as follows:</p>
 
 
 <p style="margin-top: 1em"><b>&quot;</b><i>string</i><b>&quot;</b>
-or <b>'</b><i>string</i><b>'</b>: enters the literal
-string</p> </td></tr>
+or <b>&apos;</b><i>string</i><b>&apos;</b>: enters the
+literal string</p></td></tr>
 <tr valign="top" align="left">
 <td width="15%"></td>
 <td width="1%">
@@ -8288,6 +8454,30 @@ VT220 keyboard mode</p></td></tr>
 <td width="82%">
 
 
+<p style="margin-top: 1em"><b>toggle-app-cursor-keys</b>:
+toggles Application Cursor Keys mode</p></td></tr>
+<tr valign="top" align="left">
+<td width="15%"></td>
+<td width="1%">
+
+
+<p style="margin-top: 1em">&ndash;</p></td>
+<td width="2%"></td>
+<td width="82%">
+
+
+<p style="margin-top: 1em"><b>toggle-app-keypad</b>:
+toggles Application Keypad mode</p></td></tr>
+<tr valign="top" align="left">
+<td width="15%"></td>
+<td width="1%">
+
+
+<p style="margin-top: 1em">&ndash;</p></td>
+<td width="2%"></td>
+<td width="82%">
+
+
 <p style="margin-top: 1em"><b>toggle-auto-repeat</b>:
 toggles auto-repeat keys mode</p></td></tr>
 <tr valign="top" align="left">
@@ -8673,6 +8863,18 @@ Hyper modifier key</p></td></tr>
 
 <p style="margin-top: 1em"><b>compose</b>: use this key as
 Compose key</p></td></tr>
+<tr valign="top" align="left">
+<td width="15%"></td>
+<td width="1%">
+
+
+<p style="margin-top: 1em">&ndash;</p></td>
+<td width="2%"></td>
+<td width="82%">
+
+
+<p style="margin-top: 1em"><b>toggle-ime</b>: toggle IME
+active/open mode</p></td></tr>
 <tr valign="top" align="left">
 <td width="15%"></td>
 <td width="1%">
@@ -9291,7 +9493,9 @@ red.</p>
 
 <p style="margin-left:15%; margin-top: 1em">By default,
 this is unset, which means that the cursor colour does not
-change.</p>
+change. The IME cursor colour can be changed dynamically
+with the OSC 12 control sequence while IME open mode is
+active.</p>
 
 <p style="margin-left:6%;"><br 2> <b>ANSI colours</b></p>
 
@@ -9845,8 +10049,8 @@ modes. Valid values are Windows predefined cursor names
 size, sizeall, sizenesw, sizens, sizenwse, sizewe, uparrow,
 wait). or cursor file names which are looked up in
 subdirectory <i>pointers</i> of a mintty resource directory;
-supported file types are .cur, .ico, .ani. (Corresponds to
-the xterm resource <b>pointerShape</b>.)</p>
+supported file types are .cur, .ico, .ani. <br>
+(Corresponds to the xterm resource <b>pointerShape</b>.)</p>
 
 <p style="margin-left:6%;"><br 1><b class=h4>Configure document opening
 by mouse click</b> (OpeningClicks=1)</p>
@@ -10127,7 +10331,7 @@ tricky filenames.</p>
 
 
 <p><tt><b>DropCommands=bash:cd
-'%s'^M;mined:^[fo^M%s^M;vim:^[:e %s^M</b></tt></p></td>
+&apos;%s&apos;^M;mined:^[fo^M%s^M;vim:^[:e %s^M</b></tt></p></td>
 <td width="10%">
 </td></tr>
 <tr valign="top" align="left">
@@ -10141,7 +10345,7 @@ tricky filenames.</p>
 
 
 <p style="margin-top: 1em"><tt><b>DropCommands=^_bash:cd
-'%s';echo $PWD^M^_vim:^[:e %s^M^_</b></tt></p></td>
+&apos;%s&apos;;echo $PWD^M^_vim:^[:e %s^M^_</b></tt></p></td>
 <td width="10%">
 </td></tr>
 <tr valign="top" align="left">
@@ -10414,9 +10618,10 @@ text.</p>
 
 
 <p style="margin-top: 1em"><tt><b>UserCommands=Paste
-capital:echo -n &quot;$MINTTY_SELECT&quot; | tr 'a-z'
-'A-Z';Paste small:echo -n &quot;$MINTTY_SELECT&quot; | tr
-'A-Z' 'a-z'</b></tt></p></td>
+capital:echo -n &quot;$MINTTY_SELECT&quot; | tr
+&apos;a-z&apos; &apos;A-Z&apos;;Paste small:echo -n
+&quot;$MINTTY_SELECT&quot; | tr &apos;A-Z&apos;
+&apos;a-z&apos;</b></tt></p> </td>
 <td width="5%">
 </td></tr>
 <tr valign="top" align="left">
